@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aysel üçün Özəl Səhifə</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ffafbd;
+            --secondary-color: #ffc3a0;
+            --accent-color: #d81b60;
+            --text-dark: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.4);
+            animation: slideUp 1.5s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #777;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .compliment-display {
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #333;
+            margin: 25px 0;
+            padding: 20px;
+            background: rgba(255, 175, 189, 0.1);
+            border-radius: 15px;
+            line-height: 1.6;
+            transition: all 0.5s ease;
+        }
+
+        button {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.3);
+            font-weight: bold;
+            outline: none;
+        }
+
+        button:hover {
+            background: #ad1457;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(216, 27, 96, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .heart-icon {
+            color: var(--accent-color);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Arxa fonda uçan ürəklər üçün */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 20px;
+            z-index: 1;
+            animation: float 10s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="hearts-container"></div>
+
+<div class="card">
+    <div class="heart-icon"><i class="fas fa-heart"></i></div>
+    <h1>Salam, Aysel!</h1>
+    <p class="subtitle">Bu gün nə qədər mükəmməl olduğunu kəşf et...</p>
+    
+    <div class="compliment-display" id="complimentText">
+        Sənin haqqında düşündüklərimi görmək üçün düyməyə bas.
+    </div>
+
+    <button onclick="showNextCompliment()">İltifat Gəlsin ✨</button>
+</div>
+
+<script>
+    const compliments = [
+        "Aysel, sənin gülüşün ən qaranlıq otağı belə anında işıqlandırır.",
+        "Zəkan və hadisələrə yanaşma tərzin həqiqətən heyranedicidir.",
+        "Səninlə söhbət etmək, ən sevdiyim kitabın ən dinc səhifəsini oxumaq kimidir.",
+        "Adındakı zəriflik, ruhunun gözəlliyi ilə birləşəndə ortaya bənzərsiz bir insan çıxır.",
+        "Dünya sənin kimi nəzakətli və düşüncəli insanlar sayəsində daha gözəl bir yerdir.",
+        "Sənin enerjin ətrafındakı hər kəsə güc və xoşbəxtlik bəxş edir.",
+        "Aysel, səndə olan o səmimiyyət heç kimdə yoxdur.",
+        "Sənin varlığın belə ətrafına hüzur yaymağa kifayət edir.",
+        "Sən hər şeyin ən gözəlinə layiqsən, çünki qəlbin çox təmizdir.",
+        "Xırda detallara verdiyin önəm sənin nə qədər incə ruhlu olduğunu göstərir.",
+        "Səninlə keçən hər dəqiqə insanı mənən zənginləşdirir.",
+        "Gözlərindəki işıq heç vaxt sönməsin, çünki o işıq çoxuna yol göstərir.",
+        "Sən təkcə adınla deyil, xarakterinlə də əsl bir 'Ay' parçasısan.",
+        "Səndəki bu səbir və anlayış hər kəsə nümunə olacaq qədər dərindir.",
+        "Sənin baxış bucağın ən sadə şeyləri belə sənət əsərinə çevirə bilir.",
+        "Həyatın rəngləri səninlə daha parlaq və daha canlı görünür.",
+        "Nəzakətin sənin ən böyük gücündür və bu sənə çox yaraşır.",
+        "Sən hər hansı bir izdihamda belə fərq yaradan o nadir insansan.",
+        "İnsanlara verdiyin dəyər sənin nə qədər böyük qəlbli olduğundan xəbər verir.",
+        "Sənin səsin ən gərgin anlarda belə insana sakitlik bəxş edir.",
+        "Düşüncələrinin dərinliyi və dürüstliyin heyranlıq doğurur.",
+        "Sən olduğun kimi çox gözəlsən, heç vaxt dəyişməyini istəməzdim.",
+        "Həyat sənə hər zaman sənin ətrafına saçdığın o gözəl enerjini geri qaytarsın.",
+        "Sənin daxili dünyan bir okean qədər dərin və sirlidir.",
+        "Hər kəs gedəndə belə sənin dürüstlüyün və sadiqliyin sarsılmaz qalır.",
+        "Sənin yanında özümü dünyanın ən şanslı insanı kimi hiss edirəm.",
+        "Aysel, sən çətinliklər qarşısında göstərdiyin iradə ilə hər kəsi heyran edirsən.",
+        "Sənin tərzin və zövqün hər zaman fərqliliyi ilə seçilir.",
+        "Qəlbinin təmizliyi üzünə elə yansıyır ki, baxanda insan dincəlir.",
+        "Sən bir insanın həyatında rast gələ biləcyi ən gözəl möcüzəsən.",
+        "Sənin yaratıcılığın və xəyal gücün sərhəd tanımır.",
+        "Sən hər zaman doğrunun tərəfində duran o cəsur insansan.",
+        "Sənin mərhəmətin dünyanı daha yaşanıqlı bir yer edir.",
+        "Hər kəs danışanda, sənin susmağın belə bir məna ifadə edir.",
+        "Sən ən sadə anları belə unudulmaz xatirələrə çevirməyi bacarırsan.",
+        "Sənin intuisiyan və hissiyatın çox vaxt ən doğru yolu göstərir.",
+        "Sən ətrafındakı insanlara heç bir qarşılıq gözləmədən sevgi verirsən.",
+        "Aysel, sənin varlığın həyatın mənasına yeni rənglər qatır.",
+        "Sənin zərif əllərinin toxunduğu hər şey gözəlləşir.",
+        "Nə yaxşı ki, varsan və nə yaxşı ki, səni tanımışam!"
+    ];
+
+    function showNextCompliment() {
+        const textElement = document.getElementById('complimentText');
+        const randomIndex = Math.floor(Math.random() * compliments.length);
+        
+        textElement.style.opacity = 0;
+        textElement.style.transform = "scale(0.9)";
+        
+        setTimeout(() => {
+            textElement.innerText = compliments[randomIndex];
+            textElement.style.opacity = 1;
+            textElement.style.transform = "scale(1)";
+        }, 300);
+    }
+
+    // Arxa fon animasiyası üçün funksiya
+    function createHeart() {
+        const heart = document.createElement('i');
+        heart.classList.add('fas', 'fa-heart', 'bg-heart');
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = Math.random() * 3 + 7 + "s";
+        document.getElementById('hearts-container').appendChild(heart);
+        
+        setTimeout(() => { heart.remove(); }, 10000);
+    }
+    setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
